@@ -1,0 +1,47 @@
+{
+  "name": "zeact-market",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A Zeact-powered real-time US equity dashboard with an IBKR market-data gateway.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n gateway,web -c magenta,cyan \"npm:dev:gateway\" \"npm:dev:web\"",
+    "dev:web": "vite",
+    "dev:gateway": "tsx watch server/index.ts",
+    "start": "tsx server/index.ts",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint src server",
+    "test": "vitest run",
+    "check": "npm run lint && npm run test && npm run build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@kertin/zeact": "^0.1.0",
+    "dotenv": "17.4.2",
+    "express": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "undici": "7.29.0",
+    "ws": "8.21.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^18.3.24",
+    "@types/react-dom": "^18.3.7",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^6.0.4",
+    "concurrently": "^9.2.1",
+    "oxlint": "^1.75.0",
+    "tsx": "^4.20.6",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0",
+    "vitest": "3.2.6"
+  },
+  "overrides": {
+    "shell-quote": "1.10.0"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  }
+}
